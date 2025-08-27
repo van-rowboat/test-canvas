@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Canvas drawImage() Demo</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            font-family: 'Arial', sans-serif;
+            color: white;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            font-size: 2.5em;
+        }
+
+        .demo-section {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 8px 32px rgba(31, 38, 135, 0.37);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+        }
+
+        .demo-title {
+            font-size: 1.4em;
+            margin-bottom: 15px;
+            color: #3498db;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+
+        .demo-description {
+            margin-bottom: 20px;
+            opacity: 0.9;
+            line-height: 1.5;
+        }
+
+        canvas {
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 10px;
+            background: white;
+            margin: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .canvas-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .controls {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+
+        button {
+            background: linear-gradient(45deg, #3498db, #2980b9);
+            border: none;
+            padding: 12px 24px;
+            border-radius: 25px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+            background: linear-gradient(45deg, #2980b9, #3498db);
+        }
+
+        input[type="range"] {
+            width: 150px;
+            margin: 0 10px;
+        }
+
+        .slider-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 10px;
+        }
+
+        .code-snippet {
+            background: rgba(0,0,0,0.3);
+            padding: 15px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+            margin-top: 15px;
+            border-left: 4px solid #3498db;
+        }
+
+        .hidden-images {
+            display: none;
+        }
+
+        img {
+            object-fit: cover;
+            width: 100%;
+            height:100%; 
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🖼️ Canvas drawImage() Comprehensive Demo</h1>
+
+        <!-- Hidden images for drawing -->
+        <div class="hidden-images">
+            <img id="sourceImage" src="https://dev.korjl.com/assets/org/GD01JBXX97V8N0KZEZ0KKYV8PHZ7/image/optimized/1a/1a9d42c1cce5470c" width="200" height="" alt="Source Image">
+        </div>
+
+        <!-- Basic drawImage -->
+        <div class="demo-section">
+            <div class="demo-title">1. Basic drawImage(image, x, y)</div>
+            <div class="demo-description">
+                The simplest form: draws the image at specified coordinates with original size.
+            </div>
+            <div class="canvas-grid">
+                <canvas id="canvas1" width="500" height="500"></canvas>
+            </div>
+            <div class="code-snippet">
+                ctx.drawImage(image, 917.7484425172217 0 2000 2000.0000000000005 -448.97727272727263 -45.69914498904666 897.9545454545453 897.9545454545453 );
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const sourceImage = document.getElementById('sourceImage');
+        let animationId;
+        let filterEnabled = false;
+
+        // Wait for image to load
+        sourceImage.onload = function() {
+            initAllDemos();
+        };
+
+        // If image is already loaded (cached)
+        if (sourceImage.complete) {
+            initAllDemos();
+        }
+
+        function initAllDemos() {
+            demoBasicDrawImage();
+        }
+
+        function demoBasicDrawImage() {
+            const canvas = document.getElementById('canvas1');
+            const ctx = canvas.getContext('2d');
+
+            const m = [
+                0.3138888888888889,
+                0,
+                0,
+                0.3138888888888889,
+                200,
+                100
+            ]
+            const elWidth = 2000;
+            const elHeight = 2667;
+
+            const ivpt = {
+                height: 0.7499062617172855,
+                width: 1,
+                x: 0.4588742212586109,
+                y: -0.33678853204249143,
+            }
+
+            const w = 897.9545454545453;
+            const h = 897.9545454545453;
+
+            const sX = ivpt.x * elWidth;
+            const sY = ivpt.y * elHeight;
+            const sW = (ivpt.width * elWidth);
+            const sH = (ivpt.height * elHeight);
+
+             let dx = 0;
+            let dy = 0;
+            if (sX < 0) {
+                dx = -sX * (w / sW);
+            }
+            if (sY < 0) {
+                dy = -sY * (h / sH);
+            }
+
+            const sx = Math.max(sX, 0);
+            const sy = Math.max(sY, 0);
+            const x = -w / 2 + dx;
+            const y = -h / 2 + dy;
+            
+            ctx.transform(m[0], m[1], m[2], m[3], m[4], m[5]);
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.drawImage(sourceImage, sx, sy, sW, sH, x, y, w, h);
+            console.log(sx, sy, sW, sH, x, y, w, h, 'sx, sy, sW, sH, x, y, w, h')
+        }
+
+
+    </script>
+</body>
+</html>
